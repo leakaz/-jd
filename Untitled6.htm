@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>for Jayson 💙</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+    :root{
+        --bg-blue: #eaf6ff; /* soft sky blue */
+        --card: #ffffff;
+        --accent: #7fbfff;
+        --accent-dark: #2b8ed6;
+        --muted: #4d6b7a;
+        --paper: #f7fbff;
+    }
+    html,body{height:100%;margin:0;font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--muted);background:var(--bg-blue);-webkit-font-smoothing:antialiased;}
+    *{box-sizing:border-box}
+
+/* --- Center layout --- */
+    .page-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+
+/* --- INTRO --- */
+    .intro {
+        width:100%;max-width:920px;border-radius:20px;padding:44px;background:linear-gradient(180deg,#f7fbff 0%, #ffffff 100%);box-shadow:0 18px 50px rgba(15,40,60,0.08);position:relative;overflow:hidden;text-align:center;
+    }
+
+    /* sparkles layer (soft bluish) */
+    .sparkle {
+        position:absolute;pointer-events:none;inset:0;
+        background-image:
+            radial-gradient(circle at 12% 22%, rgba(255,255,255,0.95) 0 2px, transparent 3px),
+            radial-gradient(circle at 78% 36%, rgba(240,250,255,0.95) 0 2px, transparent 3px),
+            radial-gradient(circle at 40% 72%, rgba(225,245,255,0.9) 0 1.8px, transparent 2.8px);
+        background-size: 1200px 1200px;
+        animation: twinkle 5s linear infinite;
+        mix-blend-mode: screen;
+        opacity:0.95;
+        filter: drop-shadow(0 6px 18px rgba(120,180,230,0.06));
+    }
+    @keyframes twinkle {
+        0%{transform:translateY(0) rotate(0deg) scale(1);opacity:.95}
+        50%{transform:translateY(-6px) rotate(4deg) scale(1.01); opacity:0.99}
+        100%{transform:translateY(0) rotate(0deg) scale(1);opacity:.95}
+    }
+
+    .intro h1{
+        margin:8px 0 6px;
+        font-family:'Great Vibes', cursive;
+        font-size:64px;
+        color:var(--accent-dark);
+        letter-spacing:1px;
+        text-shadow: 0 0 18px rgba(127,191,255,0.18), 0 6px 18px rgba(43,142,214,0.06);
+    }
+    .intro p{margin:0 0 20px;color:#6b8aa0;font-size:16px}
+
+    .enter-btn{
+        appearance:none;border:0;padding:12px 26px;border-radius:28px;background:linear-gradient(90deg,var(--accent),#9fd7ff);color:white;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(80,150,220,0.08);transition:all .28s ease;
+    }
+    .enter-btn:hover{transform:translateY(-4px);filter:saturate(1.03)}
+
+/* subtle footer note on intro */
+    .intro .hint{margin-top:14px;color:#6a8aa0;font-size:13px}
+
+/* --- APP (hidden until enter) --- */
+    .app {
+        width:100%;max-width:920px;border-radius:16px;padding:20px;background:linear-gradient(180deg,#ffffff 0%, #f7fbff 100%);box-shadow:0 14px 40px rgba(12,36,60,0.06);display:none;flex-direction:column;position:relative;
+    }
+
+    /* nav buttons */
+    .tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+    .tab-btn{
+        border:0;padding:10px 18px;border-radius:14px;background:linear-gradient(180deg,#f0fbff 0%, #e6f6ff 100%);color:var(--accent-dark);font-weight:600;cursor:pointer;border:1px solid rgba(43,142,214,0.08);
+        box-shadow:0 6px 18px rgba(135,200,255,0.06);
+        transition:all .25s ease;
+    }
+    .tab-btn:hover{transform:translateY(-3px)}
+    .tab-btn.active{background:linear-gradient(90deg,#9fd7ff,#7fbfff);color:white;box-shadow:0 12px 32px rgba(127,191,255,0.10);}
+
+    /* section area */
+    .section{display:none;opacity:0;transform:translateY(6px);transition:all .36s ease}
+    .section.show{display:block;opacity:1;transform:translateY(0)}
+
+    /* letter card */
+    .letter-card{
+        background:linear-gradient(180deg,var(--paper),#ffffff);
+        padding:22px;border-radius:12px;box-shadow:0 8px 20px rgba(12,36,60,0.05);
+        color:#274b60;line-height:1.6;font-size:15px;max-height:52vh;overflow:auto;white-space:pre-wrap;
+        border:1px solid rgba(80,150,210,0.06);
+    }
+    .letter-card h3{margin-top:0;font-size:18px;color:var(--accent-dark);font-weight:700}
+    .letter-card .meta{font-size:13px;color:#5b7b8e;margin-bottom:10px}
+
+    /* music card (cube icon + info) */
+    .music-card{
+        display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;padding:18px;border-radius:14px;background:linear-gradient(180deg,#f5fbff,#eef9ff);
+        box-shadow:0 10px 28px rgba(110,180,230,0.04);
+    }
+    .cube{
+        width:78px;height:78px;border-radius:18px;background:linear-gradient(145deg,#9fd7ff,#7fbfff);display:flex;align-items:center;justify-content:center;box-shadow:inset 4px 4px 10px rgba(255,255,255,0.25), inset -4px -4px 10px rgba(200,230,255,0.45);
+        flex-shrink:0;
+    }
+    .note{font-size:36px;color:#054b72} /* deep blue note */
+    .music-info h4{margin:0;font-size:18px;color:#2b6f98}
+    .music-info p{margin:4px 0 8px;color:#557b95}
+    .play-wrap{width:100%;max-width:640px;margin-top:6px}
+
+/* photo */
+    .photo-wrap{display:flex;align-items:center;justify-content:center;padding:8px;gap:16px;flex-wrap:wrap}
+    .photo-wrap img{width:48%;max-width:420px;border-radius:18px;box-shadow:0 8px 28px rgba(100,150,200,0.08);display:block;border:1px solid rgba(80,150,210,0.06)}
+    .photo-wrap img.small{width:44%;max-width:320px}
+
+/* small footer */
+    .small-note{text-align:center;color:#6a8aa0;font-size:13px;margin-top:14px}
+
+/* close button */
+    .close-btn {
+        position:absolute;
+        top:18px;
+        right:22px;
+        background:linear-gradient(90deg,#9fd7ff,#7fbfff);
+        border:none;
+        color:white;
+        font-weight:700;
+        font-size:18px;
+        border-radius:50%;
+        width:38px;
+        height:38px;
+        cursor:pointer;
+        box-shadow:0 6px 14px rgba(43,142,214,0.12);
+        transition:all .25s ease;
+    }
+    .close-btn:hover{
+        transform:scale(1.08);
+        filter:saturate(1.04);
+    }
+
+    @media(max-width:640px){
+        .intro h1{font-size:44px}
+        .enter-btn{width:86%}
+        .music-card{padding:14px}
+        .photo-wrap img{width:92%}
+        .letter-card{max-height:40vh}
+    }
+</style>
+</head>
+<body>
+    <div class="page-wrap">
+
+        <!-- INTRO -->
+        <div class="intro" id="introCard" role="dialog" aria-label="intro">
+            <div class="sparkle" aria-hidden="true"></div>
+
+            <h1>for Jayson 💙</h1>
+            <p class="hint">words can't express how thankful i am to have you.</p>
+            <button class="enter-btn" id="enterBtn" aria-controls="app">Enter</button>
+            <div class="small-note">For Jayson Dwayne Rodriguez Espino 💙</div>
+        </div>
+
+        <!-- APP (hidden until Enter clicked) -->
+        <div class="app" id="app" role="application" aria-hidden="true">
+            <button class="close-btn" id="closeBtn" aria-label="close">✕</button>
+
+            <div class="tabs" role="tablist" aria-label="sections">
+                <button class="tab-btn active" data-target="letter" type="button" role="tab" aria-selected="true">Letter</button>
+                <button class="tab-btn" data-target="music" type="button" role="tab" aria-selected="false">Music</button>
+                <button class="tab-btn" data-target="photo" type="button" role="tab" aria-selected="false">Photo</button>
+            </div>
+
+            <!-- LETTER -->
+            <div id="letter" class="section show" role="tabpanel">
+                <div class="letter-card" id="letterCard" tabindex="0">
+<h3>Hi Jayson Dwayne Rodriguez Espino 🔥🔥</h3>
+
+I don't really have anything I want to say, but I just wanted to share this with you.
+
+I was in grade 7 when I first asked my friend about you. I asked her if she knew you, and she said yes because from the first time I saw you, there was just something about you I don't know, I was attracted to you and I think I developed a crush on you. I even told my friends about it. That was December 2023, if I'm not mistaken. But I didn't see you often, and then summer vacation came, so I forgot about it again. Then on July 29, 2024, when you went to our classroom with Kuya Khian and Ate Joey, I saw you again. I asked my classmates if they knew you, and they told me your name. I checked your social media and found your Facebook. I forgot how we became mutuals, but I saw that you're smart and you're really so attractive, until I developed a crush on you, and it just kept going from there.
+
+When I confessed to you, I really didn't know I was going to do that. I was just surprised by my own decision HAHAHAHA. I thought I was going to be transferred to another school, so I wouldn't see you anymore, and I had such a big crush on you then. I stayed up late making a letter, but I was too shy to give it to you, so I just made a jar. I hope you read it, especially the Bible verses. I even looked them up in the Bible myself to make it more special.
+
+I really like you, actually. At first, I didn't really know how I came to like you, but when we became close, I thought my feelings for you would stop, but they didn't. My feelings for you only deepened. The more I got to know you, the more reasons I had to like you. I especially admire your intelligence, kindness, humor. It's inspiring to see someone so dedicated, compassionate like you.
+
+But I think this is the last letter I'll give you, so I made it nice and put in the effort to encode it because handwritten letters are ugly. Oh well, you're graduating soon, and I won't see you anymore. And about RAKKALI, I don't know if you'll still be a part of it.
+
+But anyway, thank you because you've really become a big part of my life. You're the one who inspired me to always get honors or do well in school, even in being a school leader. So, thank you for being a big part of my life and for being an inspiration until you graduate. You're still my inspiration in studying. You've shown me the importance of hardwork, kindness, and that's something I'll always carry with me.
+
+I wanted to be honest with you about how I feel and how much I appreciate you. Whatever happens, I'm grateful to have you in my life.
+                </div>
+            </div>
+
+            <!-- MUSIC -->
+            <div id="music" class="section" role="tabpanel" aria-hidden="true">
+                <div class="music-card" aria-label="music player">
+                    <div class="cube" aria-hidden="true"><div class="note">🎵</div></div>
+                    <div class="music-info">
+                        <h4>With A Smile - Eraserheads</h4>
+                        <p>Click play to listen (player below)</p>
+                        <div class="play-wrap">
+                            <iframe id="ytplayer"
+                                width="100%" height="180"
+                                src="https://www.youtube.com/embed/mTkK5PXz_hY?rel=0&modestbranding=1"
+                                title="With a Smile — Eraserheads" frameborder="0"
+                                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO -->
+            <div id="photo" class="section" role="tabpanel" aria-hidden="true">
+                <div class="photo-wrap" aria-label="photos">
+                    <img src="https://instagram.fmnl33-6.fna.fbcdn.net/v/t1.15752-9/566425112_839024999089736_5009333771066276146_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=0024fc&_nc_ohc=kv0PnBUs9FsQ7kNvwE8F7S7&_nc_oc=Adkfs_smTYpx1cCy6WtzJMta1v4avVFtj4AkE60AEzBCBCa-OB6P_YztcamfMVQalQ4&_nc_zt=23&_nc_ht=instagram.fmnl33-6.fna&oh=03_Q7cD3gG6s6AGk1feMNwwL9WmeAoE-F2wkjbb3zKQ8ANZ3mo8tA&oe=691AD58D" alt="photo 1" class="photo-img" />
+                    <img src="https://instagram.fmnl33-2.fna.fbcdn.net/v/t1.15752-9/565869807_3052401611599440_4425462076652757927_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=0024fc&_nc_ohc=yZ-jTPxoSHUQ7kNvwGUAwdb&_nc_oc=AdmU83ngszCpQ2yA_NdC4wdksLZESfk_7JmyYiLSU7kILrnNLgJ_CaxBcvXkciA8Cxw&_nc_zt=23&_nc_ht=instagram.fmnl33-2.fna&oh=03_Q7cD3gFJ_nYeZDXZ5NI2S0ELqIOGFTwoWmQncsye76sGtMb74g&oe=691AEDC9" alt="photo 2" class="photo-img small" />
+                </div>
+            </div>
+
+            <div class="small-note">For Jayson 💙</div>
+        </div>
+    </div>
+
+<script>
+    const enterBtn = document.getElementById('enterBtn');
+    const introCard = document.getElementById('introCard');
+    const app = document.getElementById('app');
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const sections = Array.from(document.querySelectorAll('.section'));
+    const closeBtn = document.getElementById('closeBtn');
+
+    // --- ENTER fade in ---
+    enterBtn.addEventListener('click', () => {
+        introCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        introCard.style.opacity = 0;
+        introCard.style.transform = 'scale(0.98) translateY(-8px)';
+        setTimeout(() => {
+            introCard.style.display = 'none';
+            app.style.display = 'flex';
+            app.setAttribute('aria-hidden', 'false');
+            app.style.opacity = 0;
+            app.style.transition = 'opacity 0.6s ease';
+            setTimeout(() => (app.style.opacity = 1), 10);
+        }, 600);
+    });
+
+    // --- TAB switching with SOFT FADE transition ---
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (btn.classList.contains('active')) return;
+
+            // update aria states
+            tabButtons.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+
+            const target = btn.getAttribute('data-target');
+            const current = document.querySelector('.section.show');
+            const next = document.getElementById(target);
+
+            if (current) {
+                current.style.transition = 'opacity 0.36s ease, transform 0.36s ease';
+                current.style.opacity = 0;
+                current.style.transform = 'translateY(6px)';
+                setTimeout(() => {
+                    current.classList.remove('show');
+                    current.setAttribute('aria-hidden', 'true');
+                    next.classList.add('show');
+                    next.setAttribute('aria-hidden', 'false');
+                    next.style.opacity = 0;
+                    next.style.transition = 'opacity 0.36s ease, transform 0.36s ease';
+                    next.style.transform = 'translateY(0)';
+                    setTimeout(() => (next.style.opacity = 1), 10);
+                }, 360);
+            } else {
+                next.classList.add('show');
+                next.style.opacity = 1;
+                next.setAttribute('aria-hidden', 'false');
+            }
+        });
+    });
+
+    // Default tab
+    document.querySelector('.tab-btn[data-target="letter"]').click();
+
+    // --- CLOSE button (X) with SOFT FADE BACK to intro ---
+    closeBtn.addEventListener('click', () => {
+        app.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        app.style.opacity = 0;
+        app.style.transform = 'scale(0.98) translateY(8px)';
+        setTimeout(() => {
+            app.style.display = 'none';
+            app.setAttribute('aria-hidden', 'true');
+            introCard.style.display = 'block';
+            introCard.style.opacity = 0;
+            introCard.style.transform = 'scale(0.98) translateY(-8px)';
+            introCard.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            setTimeout(() => {
+                introCard.style.opacity = 1;
+                introCard.style.transform = 'scale(1) translateY(0)';
+            }, 10);
+        }, 600);
+    });
+</script>
+</body>
+</html>
